@@ -2,7 +2,7 @@
    e.g. video:"https://www.youtube.com/watch?v=XXXXXXXXXXX". Leave it "" for no video.
    SCREENSHOTS: put images in assets/ using the "img" filenames. */
 const projects = [
- {title:"Virtual Labs",dim:"3D",genre:"3D · VR · Simulation · Training",tools:"Unity · C#",desc:"Developed interactive VR training features for a manufacturing experience, including core gameplay systems and a web-compatible implementation.",link:"",status:"Confidential · NDA",video:"https://youtu.be/g-2MhC3beBY",img:"assets/virtual-labs.jpg",a:"#10243a",b:"#37b7c9"},
+ {title:"Virtual Labs",dim:"3D",genre:"3D · VR · Simulation · Training",tools:"Unity · C#",desc:"Developed interactive VR training features for a manufacturing experience, including core gameplay systems and a web-compatible implementation.",link:"",status:"Professional project at Sify Technologies · Details withheld under NDA",video:"https://youtu.be/g-2MhC3beBY",img:"assets/virtual-labs.jpg",a:"#10243a",b:"#37b7c9"},
  {title:"Yes Chef!",dim:"3D",genre:"3D · Cooking",tools:"Unity · C#",desc:"Built a fast-paced 3D cooking challenge in Unity. Players prepare ingredients, follow recipes, and serve orders across a conveyor kitchen before time runs out.",link:"https://drive.google.com/file/d/1cVzNesYmEQMWTh9iFGh7kyMxdNDhvAAx/view?usp=drive_link",video:"https://youtu.be/NzPnVtWJ6DQ",img:"assets/yes-chef.jpg",a:"#2a1410",b:"#e8553d"},
  {title:"Maze'scape",dim:"3D",genre:"3D · First person",tools:"Unity · C#",desc:"Implemented procedural 3D maze generation in Unity using recursive backtracking, with dynamic difficulty.",link:"https://drive.google.com/drive/folders/1CY5IQyjM5YckC7t5vngHNm1VxdTkT9px?usp=sharing",video:"https://youtu.be/erJZTkbt73E",img:"assets/mazescape.jpg",a:"#0a1a4a",b:"#4c86ff"},
  {title:"Hotel Simulation",dim:"3D",genre:"3D · Simulation · Mobile prototype",tools:"Unity · C#",desc:"Built a mobile 3D hotel simulation prototype with NavMesh-driven customer behavior, camera controls, and particle effects.",link:"https://drive.google.com/file/d/1J9f5K4xW7hGFJ4FjudFC2Mlw1VAk-lNh/view?usp=sharing",video:"https://youtu.be/kriuhBJ-miw",img:"assets/hotel-simulation.jpg",a:"#3b2a1a",b:"#c58a4a"},
@@ -24,7 +24,7 @@ const media=(p,i)=>{const id=ytId(p.video);
 grid.innerHTML=projects.map((p,i)=>`<article class="project-card">
  <div class="project-image" id="media-${i}" data-i="${i}" style="--a:${p.a};--b:${p.b}">${media(p,i)}</div>
  <div class="project-body"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="tags"><span class="tag">${esc(p.genre)}</span><span class="tag">${esc(p.tools)}</span></div>
- ${p.link?`<a class="project-link" href="${p.link}" target="_blank" rel="noopener">Download build ↗</a>`:`<span class="project-link">${esc(p.status||"In development · Coming soon")}</span>`}</div>
+ ${p.link?`<a class="project-link" href="${p.link}" target="_blank" rel="noopener">Download build ↗</a>`:`<span class="project-status">${esc(p.status||"In development · Coming soon")}</span>`}</div>
  </article>`).join("");
 grid.addEventListener("click",e=>{const b=e.target.closest(".play-btn");if(!b)return;const i=+b.dataset.i;
  grid.querySelectorAll(".project-image.playing").forEach(el=>{const j=+el.dataset.i;el.classList.remove("playing");el.innerHTML=media(projects[j],j)});
